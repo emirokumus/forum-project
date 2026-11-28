@@ -56,13 +56,13 @@ jobs:
 
       - name: Configure AWS credentials
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-        uses: aws-actions/co
+        uses: aws-actions/configure-aws-credentials@v6
         with:
           role-to-assume: ${{ vars.AWS_ROLE_ARN }}
-          aws-region: ${{ va
+          aws-region: ${{ vars.AWS_REGION }}
 
       - name: Log in to Amazon ECR
-        if: github.event_nam'refs/heads/main'
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         id: ecr
         uses: aws-actions/amazon-ecr-login@v2
 
@@ -73,6 +73,6 @@ jobs:
           TAG: ${{ github.sha }}
         run: |
           for app in backend frontend; do
-            docker tag projet-$app:$TAG
+            docker tag project-$app:$TAG $REGISTRY/project-$app:$TAG
             docker push $REGISTRY/project-$app:$TAG
           done
