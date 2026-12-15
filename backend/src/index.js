@@ -8,6 +8,7 @@ import postsRouter from './routes/posts.js';
 import commentsRouter from './routes/comments.js';
 
 const app = express();
+app.set('trust proxy', 1);
 const PORT = process.env.PORT || 3000;
 const PgStore = connectPgSimple(session);
 
@@ -19,7 +20,7 @@ app.use(
     secret: process.env.SESSION_SECRET,
     resave: false,
     saveUninitialized: false,
-    cookie: { maxAge: 7 * 24 * 60 * 60 * 1000 },
+    cookie: { maxAge: 7 * 24 * 60 * 60 * 1000, secure: 'auto', sameSite: 'lax' },
   }),
 );
 
