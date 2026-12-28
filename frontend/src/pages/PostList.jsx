@@ -61,7 +61,7 @@ function PostList({ user }) {
         </article>
       ) : (
         <p>
-          Soru sormak için <Link to="/login">giriş yap</Link>.
+          Soru sormak ve yanıtlamak için <Link to="/login">giriş yap</Link>.
         </p>
       )}
 
